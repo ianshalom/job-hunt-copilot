@@ -1,0 +1,12 @@
+# Generated files
+pnpm-lock.yaml
+node_modules/
+.next/
+dist/
+coverage/
+next-env.d.ts
+apps/api/src/generated/
+
+# Root-level notes are not formatted; the README is
+/*.md
+!/README.md

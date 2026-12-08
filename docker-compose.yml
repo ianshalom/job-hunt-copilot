@@ -1,0 +1,23 @@
+# Local development database only. The API and web app run with pnpm, not in containers.
+# These credentials are for your laptop only and are safe to commit.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: job-hunt-copilot-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jhc
+      POSTGRES_PASSWORD: jhc_local_password
+      POSTGRES_DB: job_hunt_copilot
+    ports:
+      - '5432:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U jhc -d job_hunt_copilot']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_data:
