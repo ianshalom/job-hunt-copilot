@@ -11,3 +11,91 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String?
+  name         String
+  createdAt    DateTime      @default(now())
+  profile      Profile?
+  applications Application[]
+}
+
+model Profile {
+  userId      String       @id
+  user        User         @relation(fields: [userId], references: [id])
+  skills      String[]
+  headline    String       @default("")
+  summary     String       @default("")
+  experiences Experience[]
+}
+
+model Experience {
+  id        String    @id @default(uuid())
+  profileId String
+  profile   Profile   @relation(fields: [profileId], references: [userId])
+  company   String
+  role      String
+  startDate DateTime
+  endDate   DateTime?
+  bullets   String[]
+}
+
+enum Stage {
+  WISHLIST
+  APPLIED
+  SCREENING
+  INTERVIEW
+  OFFER
+  REJECTED
+}
+
+model Application {
+  id                 String              @id @default(uuid())
+  userId             String
+  user               User                @relation(fields: [userId], references: [id])
+  company            String
+  role               String
+  jobUrl             String?
+  stage              Stage               @default(WISHLIST)
+  salaryMin          Int?
+  salaryMax          Int?
+  deadline           DateTime?
+  notes              String?
+  jdText             String
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  tailoredDocs       TailoredDoc[]
+  interviewQuestions InterviewQuestion[]
+
+  @@index([userId])
+}
+
+model TailoredDoc {
+  id            String      @id @default(uuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  bullets       String[]
+  coverLetter   String
+  gaps          String[]
+  createdAt     DateTime    @default(now())
+
+  @@index([applicationId])
+}
+
+enum Category {
+  TECHNICAL
+  BEHAVIOURAL
+}
+
+model InterviewQuestion {
+  id            String      @id @default(uuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  category      Category
+  question      String
+  userAnswer    String?
+
+  @@index([applicationId])
+}
