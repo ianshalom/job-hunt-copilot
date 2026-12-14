@@ -1,0 +1,20 @@
+@baseUrl = http://localhost:3001
+
+### Register: valid (note the spaces and capitals in the email)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "  Test@Example.com ",
+  "password": "password123"
+}
+
+### Register: invalid body
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "not-an-email",
+  "password": "abc"
+}
