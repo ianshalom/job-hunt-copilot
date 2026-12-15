@@ -1,4 +1,12 @@
-import { Body, Controller, Post, HttpCode, HttpStatus } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Post,
+  HttpCode,
+  HttpStatus,
+  UseGuards,
+  Get,
+} from '@nestjs/common';
 import {
   registerSchema,
   type RegisterInput,
@@ -6,6 +14,8 @@ import {
   type LoginInput,
 } from '@job-hunt-copilot/shared';
 import { AuthService } from './auth.service';
+import { CurrentUser } from './current-user.decorator';
+import { JwtAuthGuard, type JwtPayload } from './jwt-auth.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -20,5 +30,11 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   login(@Body({ schema: loginSchema }) body: LoginInput) {
     return this.authService.login(body);
+  }
+
+  @Get('me')
+  @UseGuards(JwtAuthGuard)
+  me(@CurrentUser() user: JwtPayload) {
+    return this.authService.getMe(user.sub);
   }
 }
