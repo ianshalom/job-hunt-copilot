@@ -13,13 +13,14 @@ datasource db {
 }
 
 model User {
-  id           String        @id @default(uuid())
-  email        String        @unique
-  passwordHash String?
-  name         String
-  createdAt    DateTime      @default(now())
-  profile      Profile?
-  applications Application[]
+  id            String         @id @default(uuid())
+  email         String         @unique
+  passwordHash  String?
+  name          String
+  createdAt     DateTime       @default(now())
+  profile       Profile?
+  applications  Application[]
+  refreshTokens RefreshToken[]
 }
 
 model Profile {
@@ -98,4 +99,14 @@ model InterviewQuestion {
   userAnswer    String?
 
   @@index([applicationId])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
 }

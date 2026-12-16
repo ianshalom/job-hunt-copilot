@@ -57,3 +57,14 @@ GET {{baseUrl}}/auth/me
 ### Me: bad token
 GET {{baseUrl}}/auth/me
 Authorization: Bearer not.a.real-token
+
+### Refresh (send "Login: valid" first)
+# @name refresh
+POST {{baseUrl}}/auth/refresh
+
+### Me: with the refreshed token
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{refresh.response.body.accessToken}}
+
+### Logout
+POST {{baseUrl}}/auth/logout
