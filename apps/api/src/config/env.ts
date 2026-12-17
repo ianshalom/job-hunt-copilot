@@ -6,6 +6,7 @@ export const envSchema = z.object({
     .default('development'),
   PORT: z.coerce.number().default(3001),
   DATABASE_URL: z.string().min(1),
+  WEB_ORIGIN: z.url(),
   JWT_ACCESS_SECRET: z.string().min(32),
   JWT_REFRESH_SECRET: z.string().min(32),
 });

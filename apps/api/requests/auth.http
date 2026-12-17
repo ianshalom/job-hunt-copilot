@@ -68,3 +68,8 @@ Authorization: Bearer {{refresh.response.body.accessToken}}
 
 ### Logout
 POST {{baseUrl}}/auth/logout
+### CORS: preflight, as a browser would send it
+OPTIONS {{baseUrl}}/auth/login
+Origin: http://localhost:3000
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type
