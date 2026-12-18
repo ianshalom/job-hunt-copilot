@@ -1,0 +1,82 @@
+@baseUrl = http://localhost:3001
+
+### Login first, to get a token
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### Create an experience
+# @name created
+POST {{baseUrl}}/profile/experience
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "company": "Acme",
+  "role": "Frontend Developer",
+  "startDate": "2024-01-15",
+  "endDate": "2025-03-01",
+  "bullets": ["Built the dashboard in React", "Cut page load time by 30%"]
+}
+
+### List my experiences
+GET {{baseUrl}}/profile/experience
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Update: change the role, mark it as my current job
+PATCH {{baseUrl}}/profile/experience/{{created.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "role": "Senior Frontend Developer",
+  "endDate": null
+}
+
+### Invalid: end date before start date
+POST {{baseUrl}}/profile/experience
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "company": "Acme",
+  "role": "Developer",
+  "startDate": "2024-01-15",
+  "endDate": "2023-01-01"
+}
+
+### Invalid: wrong date format
+POST {{baseUrl}}/profile/experience
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "company": "Acme",
+  "role": "Developer",
+  "startDate": "15/01/2024"
+}
+
+### Update an id that does not exist
+PATCH {{baseUrl}}/profile/experience/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "role": "Nobody"
+}
+
+### Delete the experience
+DELETE {{baseUrl}}/profile/experience/{{created.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Delete it again
+DELETE {{baseUrl}}/profile/experience/{{created.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### No token
+GET {{baseUrl}}/profile/experience

@@ -3,3 +3,4 @@
 // so both apps import them from '@job-hunt-copilot/shared'.
 export * from './auth';
 export * from './profile';
+export * from './experience';
