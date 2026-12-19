@@ -6,7 +6,7 @@ import { envSchema } from './config/env';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { ProfileModule } from './profile/profile.module';
-
+import { ApplicationsModule } from './applications/applications.module';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -16,6 +16,7 @@ import { ProfileModule } from './profile/profile.module';
     PrismaModule,
     AuthModule,
     ProfileModule,
+    ApplicationsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
