@@ -1,6 +1,5 @@
 import { z } from 'zod';
-
-const dateField = z.iso.date('Use the format YYYY-MM-DD').pipe(z.coerce.date());
+import { dateField } from './date';
 
 const experienceFields = z.object({
   company: z.string().trim().min(1, 'Company is required').max(100),

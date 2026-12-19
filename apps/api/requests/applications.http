@@ -1,0 +1,106 @@
+@baseUrl = http://localhost:3001
+
+### Login first, to get a token
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### Create an application (required fields only)
+# @name created
+POST {{baseUrl}}/applications
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "company": "Acme",
+  "role": "Frontend Developer",
+  "jdText": "We are looking for a React developer with TypeScript experience."
+}
+
+### Create an application (all fields)
+POST {{baseUrl}}/applications
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "company": "Globex",
+  "role": "Full-Stack Developer",
+  "jdText": "Next.js, NestJS and PostgreSQL.",
+  "jobUrl": "https://example.com/jobs/123",
+  "stage": "APPLIED",
+  "salaryMin": 4000,
+  "salaryMax": 6000,
+  "deadline": "2027-01-31",
+  "notes": "Referred by a friend."
+}
+
+### List my applications
+GET {{baseUrl}}/applications
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Get one
+GET {{baseUrl}}/applications/{{created.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Move it to another stage
+PATCH {{baseUrl}}/applications/{{created.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "stage": "INTERVIEW"
+}
+
+### Invalid: unknown stage
+PATCH {{baseUrl}}/applications/{{created.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "stage": "applied"
+}
+
+### Invalid: max salary below min
+POST {{baseUrl}}/applications
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "company": "Acme",
+  "role": "Developer",
+  "jdText": "Some text.",
+  "salaryMin": 6000,
+  "salaryMax": 4000
+}
+
+### Invalid: unsafe URL
+POST {{baseUrl}}/applications
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "company": "Acme",
+  "role": "Developer",
+  "jdText": "Some text.",
+  "jobUrl": "javascript:alert(1)"
+}
+
+### Get an id that does not exist
+GET {{baseUrl}}/applications/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Delete the application
+DELETE {{baseUrl}}/applications/{{created.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Get it after deleting
+GET {{baseUrl}}/applications/{{created.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### No token
+GET {{baseUrl}}/applications
