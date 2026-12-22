@@ -1,3 +1,5 @@
+import { useAuthStore } from '@/stores/auth-store';
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
 
 export class ApiError extends Error {
@@ -29,13 +31,19 @@ export async function apiFetch<T>(
 ): Promise<T> {
   const { method = 'GET', body } = options;
   const hasBody = body !== undefined;
+  const { accessToken } = useAuthStore.getState();
+
+  const headers: Record<string, string> = {};
+  if (hasBody) headers['Content-Type'] = 'application/json';
+  if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+
   let response: Response;
 
   try {
     response = await fetch(`${API_URL}${path}`, {
       method,
       credentials: 'include',
-      headers: hasBody ? { 'Content-Type': 'application/json' } : undefined,
+      headers,
       body: hasBody ? JSON.stringify(body) : undefined,
     });
   } catch {
