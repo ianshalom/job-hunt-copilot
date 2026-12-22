@@ -1,26 +1,79 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* Light theme only. Stops dark: classes following the OS setting. */
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Surfaces and borders */
+  --background: #f7f9fb;
+  --card: #ffffff;
+  --card-foreground: #152333;
+  --popover: #ffffff;
+  --popover-foreground: #152333;
+  --muted: #eaf0f5;
+  --secondary: #eaf0f5;
+  --border: #dce3ea;
+  --input: #77899b;
+
+  /* Text */
+  --foreground: #152333;
+  --secondary-foreground: #152333;
+  --muted-foreground: #536478;
+
+  /* Actions and focus ring */
+  --primary: #205bd4;
+  --primary-foreground: #ffffff;
+  --accent: #e5eeff;
+  --accent-foreground: #1245ac;
+  --ring: #1749b6;
+
+  --destructive: #b1252e;
+
+  --radius: 0.625rem;
 }
 
+/* Maps the variables above to Tailwind classes (bg-primary, text-muted-foreground) */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }
