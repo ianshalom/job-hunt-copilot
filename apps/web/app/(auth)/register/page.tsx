@@ -25,7 +25,7 @@ export default function RegisterPage() {
   async function onSubmit(values: RegisterInput) {
     try {
       await registerAccount(values);
-      router.replace('/');
+      router.replace('/dashboard');
     } catch (error) {
       const message =
         error instanceof ApiError ? error.message : 'Something went wrong';
