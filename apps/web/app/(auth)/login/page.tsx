@@ -25,7 +25,7 @@ export default function LoginPage() {
   async function onSubmit(values: LoginInput) {
     try {
       await login(values);
-      router.replace('/');
+      router.replace('/dashboard');
     } catch (error) {
       const message =
         error instanceof ApiError ? error.message : 'Something went wrong';
