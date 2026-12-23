@@ -7,12 +7,15 @@ import { useAuthStore } from '@/stores/auth-store';
 
 export default function HomePage() {
   const user = useAuthStore((state) => state.user);
+  const status = useAuthStore((state) => state.status);
 
   return (
     <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 p-6">
       <h1 className="text-2xl font-semibold">Job Hunt Copilot</h1>
 
-      {user ? (
+      {status === 'loading' ? (
+        <p className="text-muted-foreground">Loading...</p>
+      ) : user ? (
         <>
           <p className="text-muted-foreground">
             Logged in as {user.name} ({user.email})
