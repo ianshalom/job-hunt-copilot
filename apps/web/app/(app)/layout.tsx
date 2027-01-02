@@ -28,6 +28,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             Job Hunt Copilot
           </Link>
           <div className="flex items-center gap-4">
+            <Link href="/profile" className="text-sm hover:underline">
+              Profile
+            </Link>
             <span className="text-sm text-muted-foreground">{user?.name}</span>
             <Button variant="outline" size="sm" onClick={() => logout()}>
               Log out
